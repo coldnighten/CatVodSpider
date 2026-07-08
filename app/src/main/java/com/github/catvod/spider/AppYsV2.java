@@ -153,10 +153,10 @@ public class AppYsV2 extends Spider {
             for (int i = 0; i < jsonArray.length(); i++) {
                 JSONObject vObj = jsonArray.getJSONObject(i);
                 JSONObject v = new JSONObject();
-                v.put("vod_id", vObj.getString("nextlink"));
-                v.put("vod_name", vObj.getString("title"));
-                v.put("vod_pic", vObj.getString("pic"));
-                v.put("vod_remarks", vObj.getString("state"));
+                v.put("vod_id", vObj.optString("nextlink", ""));
+                v.put("vod_name", vObj.optString("title", ""));
+                v.put("vod_pic", vObj.optString("pic", ""));
+                v.put("vod_remarks", vObj.optString("state", ""));
                 videos.put(v);
             }
         } else {
@@ -174,9 +174,9 @@ public class AppYsV2 extends Spider {
                     ids.add(vid);
                     JSONObject v = new JSONObject();
                     v.put("vod_id", vid);
-                    v.put("vod_name", vObj.getString("vod_name"));
-                    v.put("vod_pic", vObj.getString("vod_pic"));
-                    v.put("vod_remarks", vObj.getString("vod_remarks"));
+                    v.put("vod_name", vObj.optString("vod_name", ""));
+                    v.put("vod_pic", vObj.optString("vod_pic", ""));
+                    v.put("vod_remarks", vObj.optString("vod_remarks", ""));
                     videos.put(v);
                 }
             }
@@ -229,16 +229,16 @@ public class AppYsV2 extends Spider {
                 if (vObj.has("vod_id")) {
                     JSONObject v = new JSONObject();
                     v.put("vod_id", vObj.getString("vod_id"));
-                    v.put("vod_name", vObj.getString("vod_name"));
-                    v.put("vod_pic", vObj.getString("vod_pic"));
-                    v.put("vod_remarks", vObj.getString("vod_remarks"));
+                    v.put("vod_name", vObj.optString("vod_name", ""));
+                    v.put("vod_pic", vObj.optString("vod_pic", ""));
+                    v.put("vod_remarks", vObj.optString("vod_remarks", ""));
                     videos.put(v);
                 } else {
                     JSONObject v = new JSONObject();
-                    v.put("vod_id", vObj.getString("nextlink"));
-                    v.put("vod_name", vObj.getString("title"));
-                    v.put("vod_pic", vObj.getString("pic"));
-                    v.put("vod_remarks", vObj.getString("state"));
+                    v.put("vod_id", vObj.optString("nextlink", ""));
+                    v.put("vod_name", vObj.optString("title", ""));
+                    v.put("vod_pic", vObj.optString("pic", ""));
+                    v.put("vod_remarks", vObj.optString("state", ""));
                     videos.put(v);
                 }
             }
@@ -289,16 +289,16 @@ public class AppYsV2 extends Spider {
                 if (vObj.has("vod_id")) {
                     JSONObject v = new JSONObject();
                     v.put("vod_id", vObj.getString("vod_id"));
-                    v.put("vod_name", vObj.getString("vod_name"));
-                    v.put("vod_pic", vObj.getString("vod_pic"));
-                    v.put("vod_remarks", vObj.getString("vod_remarks"));
+                    v.put("vod_name", vObj.optString("vod_name", ""));
+                    v.put("vod_pic", vObj.optString("vod_pic", ""));
+                    v.put("vod_remarks", vObj.optString("vod_remarks", ""));
                     videos.put(v);
                 } else {
                     JSONObject v = new JSONObject();
-                    v.put("vod_id", vObj.getString("nextlink"));
-                    v.put("vod_name", vObj.getString("title"));
-                    v.put("vod_pic", vObj.getString("pic"));
-                    v.put("vod_remarks", vObj.getString("state"));
+                    v.put("vod_id", vObj.optString("nextlink", ""));
+                    v.put("vod_name", vObj.optString("title", ""));
+                    v.put("vod_pic", vObj.optString("pic", ""));
+                    v.put("vod_remarks", vObj.optString("state", ""));
                     videos.put(v);
                 }
             }
